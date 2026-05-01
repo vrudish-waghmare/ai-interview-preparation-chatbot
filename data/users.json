@@ -1,0 +1,31 @@
+[
+  {
+    "email": "rbisen@gmail.com",
+    "password": "scrypt:32768:8:1$S3lOZCK9RWQq1mJQ$f6ee09f14c7021a33be1c02866eccdcaee4adb6c5361ccc355a968c34daf9e526871809bb75fdae690e0c10de0cba3d0a7f01de55f039ec5eee0bf0066a70fab",
+    "profile": {
+      "first_name": "Rajendra",
+      "last_name": "Bisen"
+    },
+    "career": {}
+  },
+  {
+    "email": "vrudishwaghmare9712@gmail.com",
+    "password": "scrypt:32768:8:1$FYuxtcOTYnI0hAJh$448e17efa42da868bd2cf80f0052a74ed03c4551e10977c878aebfcbdc4d59f8393d273b4527758b144755fd6e903761f57670899e680ee9988cf20ac9c36b3d",
+    "profile": {
+      "first_name": "Vrudish",
+      "last_name": "Waghmare",
+      "email": "vrudishwaghmare9712@gmail.com",
+      "phone": "87767278285",
+      "location": "Naka no 2",
+      "bio": "Hi, My name is vrudish"
+    },
+    "career": {
+      "role": "Associate Analyst",
+      "company": "Deloitte",
+      "experience": "0-2",
+      "github": "https://www.github.com/vrudish-waghmare",
+      "linkedin": null,
+      "website": null
+    }
+  }
+]
