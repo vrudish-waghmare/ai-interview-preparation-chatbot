@@ -8,9 +8,7 @@ from utils.cookies import delete_cookie
 DB_PATH = "data/users.json"
 SESSION_PATH = "data/session.json"
 
-# ---------------------------
-# File Helpers
-# ---------------------------
+# file helpers
 def load_users():
     if not os.path.exists(DB_PATH):
         return []
@@ -29,9 +27,7 @@ def save_users(users):
         json.dump(users, f, indent=2)
 
 
-# ---------------------------
-# Auth Functions
-# ---------------------------
+#authorization functions
 def create_user(email, password, first_name, last_name):
     users = load_users()
 
@@ -64,9 +60,7 @@ def login_user(email, password):
     return False, "Invalid credentials"
 
 
-# ---------------------------
-# Session Helpers
-# ---------------------------
+# session functions
 def is_logged_in():
     return "user" in st.session_state
 
@@ -77,25 +71,23 @@ def logout_user():
     Prevents re-authentication without fresh login
     """
     try:
-        # ✅ Delete cookie first
         delete_cookie("user_email")
     except Exception as e:
         print(f"❌ Cookie deletion error: {e}")
     
     try:
-        # ✅ Clear session file
         clear_session()
     except Exception as e:
         print(f"❌ Session clear error: {e}")
     
     try:
-        # ✅ Explicitly set user to None and clear related state
+        # Explicitly set user to None and clear related state
         st.session_state.user = None
         st.session_state.profile = None
         st.session_state.career = None
         st.session_state.config = None
         
-        # ✅ Clear all other session keys except logout flag
+        # Clear all other session keys except logout flag
         keys_to_keep = ["is_logged_out"]
         for key in list(st.session_state.keys()):
             if key not in keys_to_keep:
@@ -107,9 +99,7 @@ def logout_user():
         print(f"❌ Session state error: {e}")
 
 
-# ---------------------------
-# Update Helpers
-# ---------------------------
+# Update helpers
 def update_user_data(email, key, value):
     users = load_users()
 
@@ -122,9 +112,7 @@ def update_user_data(email, key, value):
     return False
 
 
-# ---------------------------
-# Session File Helpers
-# ---------------------------
+# Session file helpers
 def save_session(email):
     os.makedirs("data", exist_ok=True)
 

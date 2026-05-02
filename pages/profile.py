@@ -9,15 +9,11 @@ from utils.logout_btn import logout_button, logout_confirmation_modal
 st.set_page_config(layout="wide")
 
 
-# ---------------------------
-# AUTO LOGIN FROM COOKIE
-# ---------------------------
+# auto login from cookie
 require_login()
 
 
-# ---------------------------
-# AUTH GUARD
-# ---------------------------
+# auto sign in
 if not is_logged_in():
     st.warning("Please sign in first")
     if st.button("Go to Sign In"):
@@ -26,9 +22,8 @@ if not is_logged_in():
 
 user = st.session_state.get("user", {})
 
-# ---------------------------
-# HEADER
-# ---------------------------
+
+# header
 col1, col2, col3 = st.columns([6, 2, 1])
 
 with col1:
@@ -46,19 +41,16 @@ logout_confirmation_modal()
 
 st.write("Manage your account information and preferences")
 
-# ---------------------------
-# MENU
-# ---------------------------
+
+# menu
 selected = option_menu(
     None,
     ['Profile', 'Career', 'Notifications', 'Privacy', 'Achievements'],
     orientation='horizontal'
 )
 
-# ---------------------------
-# PROFILE TAB
-# ---------------------------
 
+# profile tab
 if selected == 'Profile':
     st.subheader("Personal Information")
     
@@ -82,7 +74,7 @@ if selected == 'Profile':
     bio = st.text_area("Bio", value=profile.get("bio", ""))
 
     if st.button(":material/save: Save Changes", key='profile-save-btn'):
-        # 1. Save to session
+        # Save to session
         st.session_state.profile = {
             "first_name": first_name,
             "last_name": last_name,
@@ -92,22 +84,20 @@ if selected == 'Profile':
             "bio": bio
         }
 
-        # 2. Load all users
+        # Load all users
         users = load_users()
 
-        # 3. Update current user
+        # Update current user
         for u in users:
             if u["email"] == st.session_state.user["email"]:
                 u["profile"] = st.session_state.profile
 
-        # 4. Save back to file
+        # Save back to file
         save_users(users)
 
         st.success("Profile saved successfully")
 
-# ---------------------------
-# CAREER
-# ---------------------------
+# career section
 elif selected == 'Career':
     st.subheader("Career Info")
  
@@ -152,9 +142,9 @@ elif selected == 'Career':
 
         st.success("Career saved successfully")
 
-# ---------------------------
-# NOTIFICATIONS
-# ---------------------------
+
+# notifications section
+
 elif selected == 'Notifications':
     st.subheader("Notifications")
 
@@ -166,9 +156,7 @@ elif selected == 'Notifications':
     if st.button("Save Preferences"):
         st.success("Saved")
 
-# ---------------------------
-# PRIVACY
-# ---------------------------
+# Privacy section
 elif selected == 'Privacy':
     st.subheader("Privacy")
 
@@ -182,9 +170,8 @@ elif selected == 'Privacy':
     if st.button("Save Settings"):
         st.success("Saved")
 
-# ---------------------------
-# ACHIEVEMENTS
-# ---------------------------
+# Achievements section
+
 elif selected == 'Achievements':
     st.subheader("Achievements")
 

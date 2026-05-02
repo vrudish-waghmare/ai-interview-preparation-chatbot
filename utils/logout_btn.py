@@ -46,7 +46,7 @@ def perform_logout():
         user_email = st.session_state.get("user", {}).get("email", "unknown")
         logger.info(f"User {user_email} initiated logout")
         
-        # ✅ Set logout flag BEFORE clearing session
+        # Set logout flag BEFORE clearing session
         st.session_state.is_logged_out = True
         
         # Perform logout (clears cookies and session)
@@ -55,13 +55,12 @@ def perform_logout():
         # Show success message
         st.success("✅ Logged out successfully!")
         
-        # ✅ Use time.sleep instead of st.sleep (which doesn't exist)
         try:
             time.sleep(1.5)
         except Exception as e:
             logger.warning(f"Sleep interrupted: {e}")
         
-        # ✅ Redirect to sign in page
+        # Redirect to sign in page
         st.switch_page("pages/sign_in.py")
         
     except Exception as e:

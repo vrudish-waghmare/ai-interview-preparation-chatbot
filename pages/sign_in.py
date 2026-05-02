@@ -27,10 +27,10 @@ with st.form("sign_in_form"):
             st.session_state.profile = result.get("profile", {})
             st.session_state.career = result.get("career", {})
 
-            # ✅  cookie (fast restore)
+            # cookie (fast restore)
             set_cookie("user_email", result["email"])
 
-             # ✅ file (restart restore)
+             # file (restart restore)
             save_session(result["email"])
 
             st.success("Logged in successfully")

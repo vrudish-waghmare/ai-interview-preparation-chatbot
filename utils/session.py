@@ -8,15 +8,15 @@ def restore_session():
     Restore user session from cookie or session file
     Respects logout flag to prevent re-authentication
     """
-    # ✅ Don't restore if explicitly logged out
+    # Don't restore if explicitly logged out
     if st.session_state.get("is_logged_out", False):
         return
     
     if "user" not in st.session_state:
-        # ✅ Check cookie first
+        # Check cookie first
         user_email = get_cookie("user_email")
 
-        # ✅ Fallback if cookie fails
+        # Fallback if cookie fails
         if not user_email:
             user_email = load_session()
 

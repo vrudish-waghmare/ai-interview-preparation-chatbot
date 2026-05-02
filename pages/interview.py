@@ -6,15 +6,13 @@ from utils.session import require_login
 
 st.set_page_config(layout="wide")
 
-# ---------------------------
-# AUTO LOGIN FROM COOKIE
-# ---------------------------
+
+# Auto login from cookie
 require_login()
 
 
-# ---------------------------
-# Load config
-# ---------------------------
+
+# Login Config
 config = st.session_state.get("config", {})
 
 profile = config.get("profile", {})
@@ -34,9 +32,8 @@ QUESTION_LIMIT = {
 
 limit = QUESTION_LIMIT.get(duration, 5)
 
-# ---------------------------
-# Init session state
-# ---------------------------
+
+# Initalize session state
 if "messages" not in st.session_state:
     st.session_state.messages = []
 
@@ -61,16 +58,16 @@ if "current_question" not in st.session_state:
         "content": first_q
     })
     
+
 # Check if interview is complete BEFORE showing UI
-# ---------------------------
 if st.session_state.q_index >= limit:
     st.success("🎉 Interview Complete!")
     st.info("Redirecting to report page...")
     st.switch_page("pages/report.py")
     st.stop()
-# ---------------------------
+
+
 # UI
-# ---------------------------
 st.title("🎤 AI Interview")
 
 # Show chat history
@@ -78,16 +75,13 @@ for msg in st.session_state.messages:
     with st.chat_message(msg["role"]):
         st.markdown(msg["content"])
 
-# ---------------------------
-# Chat input
-# ---------------------------
 
+# Chat Input
 user_input = st.chat_input("Type your answer...")
 
 if user_input:
-    # ---------------------------
+    
     # Show user message
-    # ---------------------------
     st.session_state.messages.append({
         "role": "user",
         "content": user_input
@@ -96,9 +90,8 @@ if user_input:
     with st.chat_message("user"):
         st.markdown(user_input)
 
-    # ---------------------------
-    # Evaluate answer (ONLY ONCE)
-    # ---------------------------
+   
+   # Evaluate answer
     with st.spinner("Evaluating..."):
         result = evaluate_answer(
             st.session_state.current_question,
@@ -108,9 +101,8 @@ if user_input:
     score = result.get("score", 5)
     skills_score = result.get("skills", {})
 
-    # ---------------------------
+    
     # Build feedback
-    # ---------------------------
     feedback_msg = f"""
 **Score: {score}/10**
 
@@ -130,9 +122,7 @@ if user_input:
 {chr(10).join(f"- {m}" for m in result.get("missing_concepts", []))}
 """
 
-    # ---------------------------
     # Store score + history
-    # ---------------------------
     st.session_state.total_score += score
 
     st.session_state.history.append({
@@ -145,9 +135,7 @@ if user_input:
         "missing_concepts": result.get("missing_concepts", [])
     })
 
-    # ---------------------------
-    # Show assistant feedback
-    # ---------------------------
+   ## show assistance feedback
     st.session_state.messages.append({
         "role": "assistant",
         "content": feedback_msg
@@ -156,9 +144,8 @@ if user_input:
     with st.chat_message("assistant"):
         st.markdown(feedback_msg)
 
-    # ---------------------------
-    # Next question logic
-    # ---------------------------
+    
+    # next question
     st.session_state.q_index += 1
 
     if st.session_state.q_index >= limit:

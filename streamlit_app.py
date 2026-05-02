@@ -13,14 +13,11 @@ st.set_page_config(
 
 with st.sidebar:
     st.title("AI Interview ChatBot")
-# ---------------------------
-# AUTO LOGIN FROM COOKIE
-# ---------------------------
+
+# auto login
 require_login()
 
-# ---------------------------
-# PROTECT PAGE
-# ---------------------------
+# login before entering
 if "user" not in st.session_state:
     st.warning("Please login first")
     st.stop()
@@ -28,9 +25,7 @@ if "user" not in st.session_state:
 profile = st.session_state.get("profile", {})
 career = st.session_state.get("career", {})
 
-# ---------------------------
-# HEADER
-# ---------------------------
+# header section
 with st.container():
     col1, col2 = st.columns([8, 2])
     with col2:
@@ -39,21 +34,14 @@ with st.container():
     st.subheader("🎤 Interview Setup")
     st.write("Configure your AI-powered interview session")
 
-# LOGOUT CONFIRMATION MODAL
-# ---------------------------
+# logout
 logout_confirmation_modal()
 
-# ---------------------------
-# MAIN LAYOUT
-# ---------------------------
+# main layout
 left_column, right_column = st.columns([3, 1], gap="large")
 
-# ===========================
-# LEFT SIDE
-# ===========================
 with left_column:
 
-    # -------- BASIC INFO --------
     with st.container(border=True):
         st.markdown("### ⚙️ Basic Information")
 
@@ -86,7 +74,6 @@ with left_column:
                 placeholder="Technologies, topics, etc..."
             )
 
-    # -------- INTERVIEW TYPE --------
     with st.container(border=True):
         st.markdown("### 🧠 Interview Type")
 
@@ -98,7 +85,6 @@ with left_column:
             horizontal=True
         )
 
-    # -------- SKILLS --------
     with st.container(border=True):
         st.markdown("### 🎯 Focus Areas")
 
@@ -113,9 +99,6 @@ with left_column:
             ]
         )
 
-# ===========================
-# RIGHT SIDE
-# ===========================
 with right_column:
 
     with st.container(border=True):
@@ -135,13 +118,12 @@ with right_column:
 
         realtime_feedback = st.toggle("Real-time Feedback", value=True)
 
-    # -------- START BUTTON --------
+# start button
     with st.container(border=True):
 
         start = st.button("🚀 Start Interview", use_container_width=True)
 
         if start:
-            # ✅ Validation
             if not role or not company:
                 st.error("Please select role and company before starting.")
                 st.stop()
@@ -152,7 +134,7 @@ with right_column:
             st.session_state.history = []
             st.session_state.total_score = 0
 
-            # ✅ Store config
+            # Store config
             st.session_state.config = {
                 "role": role,
                 "company": company,
@@ -162,13 +144,10 @@ with right_column:
                 "duration": duration,
                 "difficulty": difficulty,
                 "realtime": realtime_feedback,
-
-                # ✅ ADD THESE TWO LINES
                 "profile": st.session_state.get("profile", {}),
                 "career": st.session_state.get("career", {})
             }
 
-            # initialize interview state
             st.session_state.q_index = 0
             st.session_state.messages = []
             st.session_state.history = []

@@ -10,7 +10,7 @@ def get_cookie(key):
 
 def delete_cookie(key):
     try:
-        if controller.get(key):   # check first
+        if controller.get(key):  
             controller.delete(key)
     except Exception:
-        pass  # prevent crash
+        pass  

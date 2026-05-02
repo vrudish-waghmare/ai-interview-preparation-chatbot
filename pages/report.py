@@ -12,9 +12,7 @@ from utils.session import require_login
 
 st.set_page_config(layout="wide")
 
-# ---------------------------
-# AUTO LOGIN FROM COOKIE
-# ---------------------------
+# auto login using cookie
 require_login()
 
 
@@ -23,26 +21,20 @@ st.title("📊 Interview Report")
 history = st.session_state.get("history", [])
 total_score = st.session_state.get("total_score", 0)
 
-# ---------------------------
-# Handle empty state
-# ---------------------------
+# handle no interview data
 if not history:
     st.warning("No interview data found.")
     if st.button("Start New Interview"):
         st.switch_page("streamlit_app.py")
     st.stop()
 
-# ---------------------------
-# Average score
-# ---------------------------
+# average score
 avg_score = total_score / len(history)
 st.metric("Average Score", f"{avg_score:.2f}/10")
 
 st.markdown("---")
 
-# ---------------------------
-# Skill Aggregation
-# ---------------------------
+# skill aggregate
 skill_totals = {
     "communication": 0,
     "technical": 0,
@@ -61,9 +53,7 @@ if count > 0:
     for key in skill_totals:
         skill_totals[key] /= count
 
-# ---------------------------
-# Skill Metrics
-# ---------------------------
+# skill data
 st.subheader("🧠 Skill Performance")
 
 col1, col2, col3, col4 = st.columns(4)
@@ -73,9 +63,7 @@ col2.metric("Technical", f"{skill_totals['technical']:.1f}")
 col3.metric("Clarity", f"{skill_totals['clarity']:.1f}")
 col4.metric("Problem Solving", f"{skill_totals['problem_solving']:.1f}")
 
-# ---------------------------
-# Bar Chart (Matplotlib)
-# ---------------------------
+# bar chart
 st.subheader("📊 Skill Visualization")
 
 skills_names = list(skill_totals.keys())
@@ -91,20 +79,18 @@ st.pyplot(fig)
 
 st.markdown("---")
 
-# -----------------------------
-# Radar Chart 
-# -------------------------
+
+# radar chart
 st.subheader("🕸 Radar Chart (Skill Overview)")
 
 labels = list(skill_totals.keys())
 values = list(skill_totals.values())
 
-# Close the loop
+
 values += values[:1]
 angles = np.linspace(0, 2 * np.pi, len(labels), endpoint=False).tolist()
 angles += angles[:1]
 
-# Create figure
 fig, ax = plt.subplots(subplot_kw=dict(polar=True))
 
 ax.plot(angles, values)
@@ -115,12 +101,9 @@ ax.set_xticklabels(
     [label.replace("_", " ").title() for label in labels]
 )
 
-# ax.set_title("Skill Radar")
-
 st.pyplot(fig)
-# ---------------------------
-# Question Breakdown
-# ---------------------------
+
+# question breakdown
 st.subheader("📌 Detailed Feedback")
 
 for i, item in enumerate(history):
@@ -158,9 +141,8 @@ for i, item in enumerate(history):
 st.markdown("---")
 st.subheader("📤 Export & Share")
 
-# ---------------------------
-# Export JSON
-# ---------------------------
+
+# export json
 report_data = {
     "average_score": avg_score,
     "skills": skill_totals,
@@ -177,9 +159,7 @@ st.download_button(
     use_container_width=True
 )
 
-# ---------------------------
-# Export PDF
-# ---------------------------
+# export pdf
 def generate_pdf():
     buffer = io.BytesIO()
 
@@ -222,9 +202,8 @@ st.download_button(
     use_container_width=True
 )
 
-# ---------------------------
-# Share (copyable data)
-# ---------------------------
+# share data
+
 st.markdown("### 🔗 Share Report")
 
 share_text = json.dumps(report_data)
@@ -232,9 +211,7 @@ share_text = json.dumps(report_data)
 st.code(share_text[:500] + "...", language="json")
 
 
-# ---------------------------
-# Restart Button
-# ---------------------------
+# restart button
 if st.button("🔁 Restart Interview"):
     st.session_state.clear()
     st.switch_page("streamlit_app.py")
