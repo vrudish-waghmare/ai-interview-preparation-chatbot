@@ -1,6 +1,4 @@
 import streamlit as st
-from utils.cookies import get_cookie, delete_cookie
-from utils.auth import clear_session
 from utils.session import require_login
 from utils.logout_btn import logout_button, logout_confirmation_modal
 

@@ -1,7 +1,6 @@
 import streamlit as st
-import re
 from streamlit_option_menu import option_menu
-from utils.auth import is_logged_in, logout_user
+from utils.auth import is_logged_in
 from utils.auth import load_users, save_users
 from utils.session import require_login
 from utils.logout_btn import logout_button, logout_confirmation_modal

@@ -25,7 +25,7 @@ total_score = st.session_state.get("total_score", 0)
 if not history:
     st.warning("No interview data found.")
     if st.button("Start New Interview"):
-        st.switch_page("streamlit_app.py")
+        st.switch_page("app.py")
     st.stop()
 
 # average score
@@ -214,4 +214,4 @@ st.code(share_text[:500] + "...", language="json")
 # restart button
 if st.button("🔁 Restart Interview"):
     st.session_state.clear()
-    st.switch_page("streamlit_app.py")
+    st.switch_page("app.py")

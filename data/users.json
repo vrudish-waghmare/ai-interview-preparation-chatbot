@@ -27,5 +27,14 @@
       "linkedin": null,
       "website": null
     }
+  },
+  {
+    "email": "vrudishwaghmare@outlook.com",
+    "password": "scrypt:32768:8:1$vVjMHimDJJhGhEX8$36f3ad238e6e0d64f21b93e82a9041e3de6c67e15830c7e28f2af136c0646e3fec707553cffbc8dd5fb30065661a631131a3390ec4752e8be31b4b52e36c6d61",
+    "profile": {
+      "first_name": "Vrudish",
+      "last_name": "Waghmare"
+    },
+    "career": {}
   }
 ]

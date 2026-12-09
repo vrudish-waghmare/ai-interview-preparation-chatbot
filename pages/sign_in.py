@@ -34,7 +34,7 @@ with st.form("sign_in_form"):
             save_session(result["email"])
 
             st.success("Logged in successfully")
-            st.switch_page("streamlit_app.py")
+            st.switch_page("app.py")
 
         else:
             st.error(result)
