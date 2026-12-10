@@ -1,7 +1,5 @@
 import streamlit as st
-from utils.evaluator import evaluate_answer
-from utils.adaptive import generate_followup
-from utils.questions import get_question
+from utils.llm_chains import generate_interview_question, evaluate_answer, generate_next_question
 from utils.session import require_login
 
 st.set_page_config(layout="wide")
@@ -16,11 +14,13 @@ require_login()
 config = st.session_state.get("config", {})
 
 profile = config.get("profile", {})
-
 role = config.get("role", "Software Engineer")
+company = config.get("company", "Beginner")
+interview_type = config.get("type", "Behavioral")
+skills = config.get("skills", "Communication")
+duration = config.get("duration", 15)
 difficulty = config.get("difficulty", "Beginner")
-skills = config.get("skills", [])
-duration = config.get("duration", 30)
+
 
 # Map duration to question limit
 QUESTION_LIMIT = {
@@ -47,12 +47,10 @@ if "q_index" not in st.session_state:
     st.session_state.q_index = 0
 
 if "current_question" not in st.session_state:
-    if profile.get("bio"):
-        first_q = f"Based on your background: {profile.get('bio')}, tell me about your experience relevant to {role}."
-    else:
-        first_q = get_question(role)
-        
+    first_q = generate_interview_question(role, company, interview_type, skills, duration, difficulty)
+
     st.session_state.current_question = first_q
+    
     st.session_state.messages.append({
         "role": "assistant",
         "content": first_q
@@ -95,7 +93,9 @@ if user_input:
     with st.spinner("Evaluating..."):
         result = evaluate_answer(
             st.session_state.current_question,
-            user_input
+            user_input, 
+            role, 
+            interview_type
         )
 
     score = result.get("score", 5)
@@ -150,21 +150,9 @@ if user_input:
 
     if st.session_state.q_index >= limit:
         st.switch_page("pages/report.py")
-
     else:
         with st.spinner("Thinking..."):
-            followup = generate_followup(
-                st.session_state.current_question,
-                user_input,
-                feedback_msg,
-                role,
-                difficulty,
-                skills,
-                profile
-            )
-
-        if not followup:
-            followup = get_question(role)
+            followup = generate_next_question(st.session_state.history)
 
         st.session_state.current_question = followup
 

@@ -122,8 +122,8 @@ with right_column:
         start = st.button("🚀 Start Interview", use_container_width=True)
 
         if start:
-            if not role or not company:
-                st.error("Please select role and company before starting.")
+            if not role or not company or not selected_type or not skills:
+                st.error("Please select all the fields before starting the interview.")
                 st.stop()
 
             # Only reset interview-related state

@@ -6,3 +6,6 @@ Werkzeug
 matplotlib
 numpy
 reportlab
+langchain 
+langchain-groq 
+python-dotenv
